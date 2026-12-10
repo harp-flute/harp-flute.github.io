@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <!-- TODO: one-sentence description of HARP for search engines / link previews. -->
+  <meta name="description"
+        content="HARP: Hindsight Reflection Autonomously Improves Robot Policies.">
+  <meta name="keywords" content="HARP, hindsight reflection, robot learning, robot policies">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HARP: Hindsight Reflection Autonomously Improves Robot Policies</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./static/css/figure_anim.css">
+  <link rel="icon" href="./static/images/favicon.svg">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+  <script defer src="./static/js/figure_anim.js"></script>
+  <script defer src="./static/js/teaser_anim.js"></script>
+  <script defer src="./static/js/results_anim.js"></script>
+  <script defer src="./static/js/hr_query_anim.js"></script>
+  <script defer src="./static/js/hr_update_anim.js"></script>
+  <script defer src="./static/js/hr_distribution_anim.js"></script>
+  <script defer src="./static/js/hr_critic_anim.js"></script>
+  <script src="./static/js/route_videos.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="./static/js/route_compare.js"></script>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">HARP: Hindsight Reflection Autonomously Improves Robot Policies</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://catglossop.github.io/">Catherine Glossop</a><sup>*†</sup>,</span>
+            <span class="author-block">
+              <a href="https://celineltan.github.io/">Celine Tan</a><sup>*</sup>,</span>
+            <span class="author-block">
+              <a href="https://www.linkedin.com/in/surya-krishnapillai/">Surya Krishnapillai</a>,
+            </span>
+            <span class="author-block">
+              <a href="https://www.linkedin.com/in/kylestach/">Kyle Stachowicz</a>,
+            </span>
+            <span class="author-block">
+              <a href="https://people.eecs.berkeley.edu/~svlevine/">Sergey Levine</a>
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">UC Berkeley</span>
+          </div>
+          <div class="is-size-6 publication-authors author-notes">
+            <span class="author-block"><sup>*</sup>Equal contribution</span>
+            <span class="author-block"><sup>†</sup>Project lead</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- arXiv Link. -->
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2612.13865" target="_blank"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              <!-- Code Link. -->
+              <span class="link-block">
+                <a href="https://github.com/harp-flute/harp-flute" target="_blank"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                </a>
+              </span>
+              <!-- Model Links. -->
+              <span class="link-block">
+                <a href="https://huggingface.co/cltan/steervla" target="_blank" rel="noopener noreferrer"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-cube"></i>
+                  </span>
+                  <span>Model (SteerVLA)</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://huggingface.co/cltan/harp-flute-pi" target="_blank" rel="noopener noreferrer"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-cube"></i>
+                  </span>
+                  <span>Model (pi_0.5-AD)</span>
+                </a>
+              </span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <video id="teaser" class="teaser-video" controls autoplay muted loop playsinline preload="metadata"
+             poster="./static/images/harp_video_poster.jpg?v=4">
+        <source src="./static/videos/harp_video.mp4?v=4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Real-world robot policies must operate in unseen settings and perform tasks beyond
+            the support of their training data. While scaling up pretraining has enabled broadly
+            capable robot policies, learning autonomously from experience allows policies to continually
+            improve as they encounter new scenarios. A central challenge to achieving this is incorporating
+            prior knowledge into the learning process, allowing robots to interpret their mistakes and
+            determine how to improve their behavior with the benefit of <strong>hindsight</strong>. To address this,
+            we introduce HARP, a general framework for autonomous improvement of language-conditioned
+            robot policies through hindsight reflection. HARP uses the prior knowledge and semantic
+            reasoning capabilities of a vision-language model to reflect on robot experience, determining which
+            decisions led to successful outcomes, caused failures, or introduced risks even when no failure occurred.
+            This feedback is converted into subtask-level corrections, aligned with an overall task strategy. These
+            corrections supervise ongoing updates to a high-level policy, improving its ability to guide the
+            language-conditioned low-level policy through subsequent interactions. To incorporate prior-knowledge guidance
+            at inference time, we apply best-of-<span class="tex" data-tex="N">N</span> using a VLM-based <strong>foresight</strong> critic, which we term
+            FLUTE, that judges the policy's outputs and selects the most promising candidate. We instantiate
+            HARP and FLUTE for autonomous driving. Combined, they yield an <strong>8.5% improvement</strong>
+            over the base policy in driving performance on a challenging subset of the Bench2Drive benchmark and a
+            <strong>17.5% improvement</strong> on a subset of the Fail2Drive benchmark.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+
+    <!-- Method. -->
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Overview</h2>
+
+        <!-- Animated version of results/figures/teaser.pdf (static/js/teaser_anim.js). -->
+        <div class="fig-anim" data-figure="teaser" data-img-root="./static/images/teaser/"></div>
+
+        <div class="content has-text-justified">
+          <p>
+            To succeed in the real world, robot policies must be able adapt to unexpected scenarios 
+            that are not present in their training distribution. This requires policies to learn from 
+            their own experience instead of solely relying on human-collected data. In this work, we 
+            show that pretrained Vision-Language Models (VLMs) can autonomously improve robot policies by 
+            leveraging their prior knowledge and semantic reasoning capabilities.
+
+            To that end, we introduce two approaches for refining robot policies using pretrained VLMs: 
+            <strong>Hindsight-guided Adaptation for Robot Policies (HARP)</strong>, a framework for autonomously improving 
+            VLA policies through hindsight reflection, and <strong>Foresight-guided Language-action Utility for 
+            Test-time Evaluation (FLUTE)</strong>, the test-time counterpart of HARP.
+
+            HARP and FLUTE achieve autonomous improvement without requiring human labeling or intervention. 
+            As a result, we can provide dense, natural language feedback on robot policy rollouts in a
+            uniquely scalable fashion.
+          </p>
+          <ul>
+            <li> HARP converts VLM hindsight feedback into subtask-level supervision to adapt policies 
+              during interaction. Through these hindsight corrections, HARP can guide a policy to improve 
+              from its experience.</li>
+            <li> FLUTE uses a VLM critic to evaluate the potential outcomes of proposed actions 
+              and select between the high-level policy's outputs at test-time.</li>
+            <li> In combination, HARP and FLUTE are highly complementary: HARP can change the high-level policy's 
+              output distribution but cannot verify how the low-level policy will respond at test-time, whereas 
+              FLUTE is limited by the high-level policy's output distribution but can evaluate its outputs.</li>
+          </ul>
+        </div>
+
+        <!-- Hindsight reflection. Each animated figure sits beside its text, text vertically centred
+             (static/js/hr_query_anim.js, hr_update_anim.js, hr_distribution_anim.js, hr_critic_anim.js). -->
+        <h3 class="title is-4">Hindsight Reflection</h3>
+        <div class="content has-text-justified method-flow">
+          <div class="method-row fig-right">
+            <div class="method-text">
+              <p>
+                We first deploy the policy in the target scenario, collecting experience that captures the behavior of
+                the policy. We provide this experience to an off-the-shelf VLM, which reflects on the policy's behavior
+                over a window, down to the granularity of each action chunk.
+              </p>
+              <p>
+                Then, the VLM produces <strong>corrections</strong> for risky or bad behaviors by relabeling subtasks.
+              </p>
+            </div>
+            <div class="fig-anim method-fig" data-figure="hr-query" data-img-root="./static/images/hindsight/query/"></div>
+          </div>
+          <div class="method-row fig-left">
+            <div class="fig-anim method-fig" data-figure="hr-update" data-img-root="./static/images/hindsight/update/"></div>
+            <div class="method-text">
+              <p>
+                We pool this relabeled experience across windows and episodes, including good behaviors as well, with
+                samples from pretraining. We select batches from this pool and update the high-level policy over the
+                course of interaction. This introduces new behavior modes and strengthens good behaviors already
+                present in the policy.
+              </p>
+            </div>
+          </div>
+          <div class="method-row fig-right">
+            <div class="method-text">
+              <p>
+                However, during HARP fine-tuning, the actions produced by the low-level policy downstream of the updated
+                high-level policy are not observed. We desire a way to evaluate language-action candidates at test time
+                to ensure:
+              </p>
+              <ol>
+                <li>The correct behavior mode is selected</li>
+                <li>Language-action alignment</li>
+              </ol>
+            </div>
+            <div class="fig-anim method-fig" data-figure="hr-distribution" data-img-root="./static/images/hindsight/distribution/"></div>
+          </div>
+        </div>
+        <!--/ Hindsight reflection. -->
+
+        <!-- Foresight Evaluation. -->
+        <h3 class="title is-4">Foresight Evaluation</h3>
+        <div class="content has-text-justified method-flow">
+          <div class="method-row fig-left">
+            <div class="fig-anim method-fig" data-figure="hr-critic" data-img-root="./static/images/hindsight/critic/"></div>
+            <div class="method-text">
+              <p>
+                To resolve both of these problems, we use a VLM critic to evaluate several language-action candidates
+                sampled from the high- and low-level policies. Specifically, we prompt the VLM to independently predict
+                six criteria for each candidate. We use a linear combination of these scores to obtain a reward, and
+                select the maximum-reward option across the candidates.
+              </p>
+            </div>
+          </div>
+        </div>
+        <!--/ Foresight Evaluation. -->
+      </div>
+    </div>
+    <!--/ Method. -->
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Experiments</h2>
+
+        <!-- Route comparison videos (data generated by scripts/build_route_videos.py). -->
+        <h3 class="title is-4">HARP + FLUTE improves policies on challenging and out-of-distribution tasks</h3>
+        <div class="content has-text-justified">
+          <p>
+            We evaluate how well HARP and FLUTE can improve a BC policy trained on a general, diverse driving dataset and
+            compare HARP and FLUTE to prior BC methods for autonomous driving. We run these experiments on subsets of the
+            Bench2Drive and Fail2Drive benchmarks.
+          </p>
+          <p>
+            With HARP and FLUTE, we see significant improvements in the policy's strategy and knowledge as it interacts with the environment. 
+            We see a <strong>5.86 point improvement</strong> in the driving score on a challenging subset (Bench2Drive), and a <strong>11.12 point improvement</strong> on a highly out-of-distribution subset (Fail2Drive). 
+            Notably the gains of HARP and FLUTE in combination are larger than their individual gains, demonstrating their complementary nature.
+          </p>
+        </div>
+        <div class="field route-picker">
+          <label class="label" for="base-harp-select">Route</label>
+          <div class="select is-rounded"><select id="base-harp-select"></select></div>
+        </div>
+        <div id="base-harp-videos" class="columns route-videos"></div>
+        <div aria-live="polite">
+          <p id="base-harp-commentary" class="route-commentary" hidden></p>
+        </div>
+
+        <!-- Driving-score results: BC baselines vs. HARP + FLUTE (static/js/results_anim.js). -->
+        <div class="results-charts">
+          <div class="columns">
+            <div class="column">
+              <p class="results-chart-title">Bench2Drive</p>
+              <div class="fig-anim fig-anim-chart" data-figure="results-bc-b2d"></div>
+            </div>
+            <div class="column">
+              <p class="results-chart-title">Fail2Drive</p>
+              <div class="fig-anim fig-anim-chart" data-figure="results-bc-f2d"></div>
+            </div>
+          </div>
+          <div class="results-legend" data-legend="bc"></div>
+        </div>
+
+        <h3 class="title is-4">HARP + FLUTE outperform other autonomous improvement methods</h3>
+        <div class="content has-text-justified">
+          <p>
+            We compare HARP and FLUTE to prior autonomous improvement methods, including:
+          </p>
+          <ul>
+            <li><strong>Residual RL</strong>: An RL method where a residual actor is trained to edit the actions of base policy</li>
+            <li><strong>YAY Robot</strong>: An iterative fine-tuning method that predicts whether an action will lead to a bad
+              outcome and modifies it at test-time. Similar to HARP without hindsight reflection</li>
+          </ul>
+          <p>
+            HARP and FLUTE does slightly worse than residual RL on the Bench2Drive subset but vastly outperforms it on the
+            Fail2Drive subset. While residual RL can provide the subtle timing and motion adjustments necessary for
+            Bench2Drive routes, it cannot introduce entirely the new behavior modes required to perform well on the highly
+            out-of-distribution Fail2Drive routes.
+          </p>
+          <p>
+            HARP and FLUTE significantly outperform YAY Robot on both Bench2Drive and Fail2Drive routes. As YAY Robot is
+            similar to HARP, but lacks hindsight reflection, the importance of this feature of HARP is demonstrated.
+          </p>
+        </div>
+        <div class="field route-picker">
+          <label class="label" for="baseline-select">Route</label>
+          <div class="select is-rounded"><select id="baseline-select"></select></div>
+        </div>
+        <div id="baseline-videos" class="columns route-videos"></div>
+
+        <!-- Driving-score results: autonomous-improvement baselines vs. HARP + FLUTE (static/js/results_anim.js). -->
+        <div class="results-charts">
+          <div class="columns">
+            <div class="column">
+              <p class="results-chart-title">Bench2Drive</p>
+              <div class="fig-anim fig-anim-chart" data-figure="results-auto-b2d"></div>
+            </div>
+            <div class="column">
+              <p class="results-chart-title">Fail2Drive</p>
+              <div class="fig-anim fig-anim-chart" data-figure="results-auto-f2d"></div>
+            </div>
+          </div>
+          <div class="results-legend" data-legend="auto"></div>
+        </div>
+
+        <h3 class="title is-4">HARP + FLUTE is strongest with steerable low-level policies</h3>
+        <div class="content has-text-justified">
+          <p>
+            We investigate how well HARP can improve base policies with different characteristics:
+          </p>
+          <ul>
+            <li><strong><span class="tex" data-tex="\pi^{\text{AD}}_{0.5}">π0.5</span></strong>: A VLA policy based on the <span class="tex" data-tex="\pi_{0.5}">π0.5</span> model trained on general driving data. The
+              low-level policy demonstrates strong steerability but is a weaker policy overall</li>
+            <li><strong>SteerVLA</strong>: A state-of-the-art VLA policy that uses a separate high-level and low-level policy.
+              The policy is strong overall but has a less steerable low-level policy.</li>
+            <li><strong><span class="tex" data-tex="\pi^{\text{AD}}_{0.5}">π0.5</span>-SteerVLA</strong>: A VLA policy that uses the SteerVLA high-level and the <span class="tex" data-tex="\pi^{\text{AD}}_{0.5}">π0.5</span>
+              low-level policy. This is the main policy used in our experiments as it has the strongest base performance</li>
+          </ul>
+          <p>
+            HARP is strongest when the updates to the high-level policy are predictably reflected in the actions of the
+            low-level policy. Therefore, a highly steerable low-level policy, in this case the <span class="tex" data-tex="\pi^{\text{AD}}_{0.5}">π0.5</span> policy, produces
+            the strongest gains on the highly out-of-distribution routes of Fail2Drive.
+          </p>
+        </div>
+        <div class="field route-picker">
+          <label class="label" for="policy-select">Route</label>
+          <div class="select is-rounded"><select id="policy-select"></select></div>
+        </div>
+        <div id="policy-videos" class="columns route-videos"></div>
+
+        <!-- Driving-score results: policies with and without HARP + FLUTE (static/js/results_anim.js). -->
+        <div class="results-charts">
+          <div class="columns">
+            <div class="column">
+              <p class="results-chart-title">Bench2Drive</p>
+              <div class="fig-anim fig-anim-chart" data-figure="results-policy-b2d"></div>
+            </div>
+            <div class="column">
+              <p class="results-chart-title">Fail2Drive</p>
+              <div class="fig-anim fig-anim-chart" data-figure="results-policy-f2d"></div>
+            </div>
+          </div>
+          <div class="results-legend" data-legend="policy"></div>
+        </div>
+        <!--/ Route comparison videos. -->
+      </div>
+    </div>
+    <!--/ Experiments. -->
+
+  </div>
+</section>
+
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@misc{glossop2026harphindsightreflectionautonomously,
+      title={HARP: Hindsight Reflection Autonomously Improves Robot Policies},
+      author={Catherine Glossop and Celine Tan and Surya Krishnapillai and Kyle Stachowicz and Sergey Levine},
+      year={2026},
+      eprint={2612.13865},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2612.13865},
+}</code></pre>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link" href="https://arxiv.org/pdf/2612.13865">
+        <i class="fas fa-file-pdf"></i>
+      </a>
+      <a class="icon-link external-link" href="https://github.com/harp-flute/harp-flute">
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is licensed under a <a rel="license"
+                                                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+          <p>
+            Website template borrowed from <a
+              href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
